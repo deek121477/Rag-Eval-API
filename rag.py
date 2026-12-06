@@ -41,4 +41,8 @@ Question: {question}"""
         {"file": doc.metadata.get("source"), "page": doc.metadata.get("page")}
         for doc in docs
     ]
-    return {"answer": answer, "sources": sources}
+    return {
+        "answer": answer, 
+        "sources": sources,
+        "contexts":[doc.page_content for doc in docs],
+        }
